@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haruya Maruyama | Soul Portfolio</title>
+  <style>
+    :root {
+      --bg: #080b14;
+      --bg-soft: #101827;
+      --card: rgba(255, 255, 255, 0.08);
+      --card-strong: rgba(255, 255, 255, 0.14);
+      --text: #f7f4ee;
+      --muted: #c9c2b8;
+      --gold: #f4c96b;
+      --pink: #ff8fb7;
+      --green: #85d6a5;
+      --blue: #78c7ff;
+      --purple: #b69cff;
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.35);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(255, 143, 183, 0.28), transparent 28%),
+        radial-gradient(circle at 85% 12%, rgba(120, 199, 255, 0.23), transparent 30%),
+        radial-gradient(circle at 50% 88%, rgba(133, 214, 165, 0.18), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      line-height: 1.8;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 44px 44px;
+      mask-image: linear-gradient(to bottom, black, transparent 88%);
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .noise {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.07;
+      z-index: -1;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .orb {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      filter: blur(8px);
+      opacity: 0.45;
+      pointer-events: none;
+      z-index: -1;
+      animation: floatOrb 16s ease-in-out infinite;
+    }
+
+    .orb.one {
+      background: radial-gradient(circle, rgba(255,143,183,0.42), transparent 68%);
+      left: -80px;
+      top: 18vh;
+    }
+
+    .orb.two {
+      background: radial-gradient(circle, rgba(244,201,107,0.32), transparent 68%);
+      right: -90px;
+      top: 42vh;
+      animation-delay: -5s;
+    }
+
+    .orb.three {
+      background: radial-gradient(circle, rgba(133,214,165,0.28), transparent 70%);
+      left: 45%;
+      bottom: -130px;
+      animation-delay: -9s;
+    }
+
+    @keyframes floatOrb {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50% { transform: translate3d(28px, -36px, 0) scale(1.08); }
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 36px));
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 14px;
+      z-index: 50;
+      margin-top: 14px;
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(8, 11, 20, 0.64);
+      backdrop-filter: blur(18px);
+      border-radius: 999px;
+      box-shadow: 0 18px 48px rgba(0,0,0,0.22);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #2b1b12;
+      box-shadow: 0 0 28px rgba(244,201,107,0.45);
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 28px rgba(244,201,107,0.4); }
+      50% { transform: scale(1.07); box-shadow: 0 0 44px rgba(255,143,183,0.52); }
+    }
+
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 13px;
+      margin-left: 18px;
+      transition: 0.25s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    .hero {
+      min-height: 92vh;
+      display: grid;
+      align-items: center;
+      padding: 90px 0 60px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 13px;
+      animation: fadeUp 0.9s ease both;
+    }
+
+    h1 {
+      margin-top: 22px;
+      font-size: clamp(42px, 8vw, 86px);
+      line-height: 1.04;
+      letter-spacing: -0.06em;
+      animation: fadeUp 0.9s ease both 0.12s;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, #fff3c9, #ff8fb7, #78c7ff, #85d6a5);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shine 6s linear infinite;
+    }
+
+    @keyframes shine {
+      to { background-position: 220% center; }
+    }
+
+    .lead {
+      margin-top: 22px;
+      max-width: 640px;
+      color: var(--muted);
+      font-size: 17px;
+      animation: fadeUp 0.9s ease both 0.24s;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-top: 34px;
+      animation: fadeUp 0.9s ease both 0.36s;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      transition: transform 0.25s, box-shadow 0.25s, background 0.25s;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--gold), var(--pink));
+      color: #20140d;
+      box-shadow: 0 14px 42px rgba(255,143,183,0.24);
+    }
+
+    .btn.secondary {
+      color: var(--text);
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 52px rgba(120,199,255,0.18);
+    }
+
+    .hero-card {
+      position: relative;
+      min-height: 510px;
+      padding: 26px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.14), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 40px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      animation: cardIn 1s ease both 0.22s;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: conic-gradient(from 90deg, transparent, rgba(255,143,183,0.2), transparent, rgba(120,199,255,0.2), transparent);
+      animation: rotate 12s linear infinite;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+      height: 100%;
+      padding: 26px;
+      border-radius: 30px;
+      background: rgba(8,11,20,0.55);
+      backdrop-filter: blur(18px);
+      display: grid;
+      align-content: space-between;
+    }
+
+    @keyframes rotate {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cardIn {
+      from { opacity: 0; transform: translateY(22px) rotate(2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0); }
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .portrait-symbol {
+      display: grid;
+      place-items: center;
+      height: 260px;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 50% 45%, rgba(244,201,107,0.38), transparent 34%),
+        radial-gradient(circle at 40% 70%, rgba(255,143,183,0.22), transparent 30%),
+        rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+    }
+
+    .flame {
+      font-size: 92px;
+      filter: drop-shadow(0 0 30px rgba(244,201,107,0.55));
+      animation: flameBreath 3.8s ease-in-out infinite;
+    }
+
+    @keyframes flameBreath {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-8px) scale(1.08); }
+    }
+
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .stat strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 18px;
+    }
+
+    section {
+      padding: 88px 0;
+    }
+
+    .section-head {
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    h2 {
+      margin-top: 10px;
+      font-size: clamp(30px, 5vw, 54px);
+      line-height: 1.16;
+      letter-spacing: -0.04em;
+    }
+
+    .section-lead {
+      color: var(--muted);
+      max-width: 760px;
+      margin-top: 14px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      padding: 24px;
+      min-height: 230px;
+      border-radius: var(--radius);
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 20px 64px rgba(0,0,0,0.2);
+      overflow: hidden;
+      transform: translateY(28px);
+      opacity: 0;
+      transition: 0.8s ease;
+    }
+
+    .card.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      right: -60px;
+      top: -60px;
+      background: radial-gradient(circle, rgba(255,255,255,0.12), transparent 68%);
+    }
+
+    .icon {
+      width: 52px;
+      height: 52px;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 24px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 21px;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 21px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(var(--pink), var(--blue), var(--green));
+      opacity: 0.55;
+    }
+
+    .timeline-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 64px 1fr;
+      gap: 16px;
+      transform: translateX(-18px);
+      opacity: 0;
+      transition: 0.8s ease;
+    }
+
+    .timeline-item.show {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    .dot {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      box-shadow: 0 0 24px rgba(244,201,107,0.18);
+      z-index: 1;
+    }
+
+    .timeline-content {
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .timeline-content small {
+      color: var(--gold);
+      font-weight: 800;
+    }
+
+    .timeline-content h3 {
+      margin: 4px 0 6px;
+      font-size: 20px;
+    }
+
+    .timeline-content p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .glass-panel {
+      padding: 28px;
+      border-radius: 34px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.12), rgba(255,255,255,0.05));
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      transform: translateY(26px);
+      opacity: 0;
+      transition: 0.8s ease;
+    }
+
+    .glass-panel.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .quote {
+      font-size: clamp(26px, 4vw, 44px);
+      line-height: 1.38;
+      letter-spacing: -0.04em;
+    }
+
+    .pill-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+
+    .pill {
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .dream-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .dream {
+      padding: 22px;
+      border-radius: 26px;
+      min-height: 260px;
+      background:
+        linear-gradient(180deg, rgba(255,255,255,0.12), rgba(255,255,255,0.04));
+      border: 1px solid rgba(255,255,255,0.12);
+      position: relative;
+      overflow: hidden;
+      transform: scale(0.96);
+      opacity: 0;
+      transition: 0.75s ease;
+    }
+
+    .dream.show {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .dream::before {
+      content: "";
+      position: absolute;
+      inset: auto -40px -70px auto;
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(244,201,107,0.18), transparent 70%);
+      border-radius: 50%;
+    }
+
+    .dream .number {
+      color: var(--gold);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.14em;
+    }
+
+    .dream h3 {
+      margin-top: 16px;
+      font-size: 21px;
+      line-height: 1.35;
+    }
+
+    .dream p {
+      margin-top: 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .values {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .value {
+      padding: 20px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.11);
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      transform: translateY(20px);
+      opacity: 0;
+      transition: 0.7s ease;
+    }
+
+    .value.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    .value b {
+      display: grid;
+      place-items: center;
+      min-width: 42px;
+      height: 42px;
+      border-radius: 15px;
+      background: linear-gradient(135deg, rgba(244,201,107,0.22), rgba(255,143,183,0.14));
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .value h3 {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .value p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta {
+      text-align: center;
+      padding: 70px 24px;
+      border-radius: 42px;
+      background:
+        radial-gradient(circle at 30% 20%, rgba(255,143,183,0.28), transparent 34%),
+        radial-gradient(circle at 70% 70%, rgba(133,214,165,0.22), transparent 34%),
+        rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, transparent, rgba(255,255,255,0.1), transparent);
+      transform: translateX(-100%);
+      animation: sweep 5s ease-in-out infinite;
+    }
+
+    @keyframes sweep {
+      0%, 60% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .cta h2,
+    .cta p,
+    .cta a {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 16px auto 0;
+    }
+
+    footer {
+      padding: 36px 0 54px;
+      color: rgba(247,244,238,0.55);
+      text-align: center;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .hero-grid,
+      .split {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        min-height: auto;
+      }
+
+      .cards,
+      .dream-grid,
+      .values {
+        grid-template-columns: 1fr;
+      }
+
+      .mini-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="noise"></div>
+  <div class="orb one"></div>
+  <div class="orb two"></div>
+  <div class="orb three"></div>
+
+  <header class="container">
+    <div class="nav">
+      <div class="logo"><span class="logo-mark">灯</span> Haruya Soul Portfolio</div>
+      <nav>
+        <a href="#essence">本質</a>
+        <a href="#story">物語</a>
+        <a href="#gift">才能</a>
+        <a href="#dream">夢</a>
+        <a href="#values">価値観</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div class="hero-grid">
+        <div>
+          <div class="badge">🌙 人の心を照らす、やさしい灯火の人</div>
+          <h1>
+            守り、整え、<br />
+            <span class="gradient-text">安心が帰る場所</span>を<br />
+            つくる人。
+          </h1>
+          <p class="lead">
+            丸山陽也の人生テーマは、ただ成功することではなく、
+            人の笑顔・居場所・愛情がちゃんと循環する世界を育てること。
+            SEとしての現実感、ENFPの情熱、丁火の灯り、そして誰かを守りたい魂が重なる。
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#essence">魂の設計図を見る ✨</a>
+            <a class="btn secondary" href="#dream">未来の夢を見る 🏡</a>
+          </div>
+        </div>
+
+        <aside class="hero-card">
+          <div class="hero-card-inner">
+            <div class="portrait-symbol">
+              <div class="flame">🕯️</div>
+            </div>
+            <div>
+              <div class="mini-stats">
+                <div class="stat"><span>Core</span><strong>守護・誠・愛</strong></div>
+                <div class="stat"><span>Type</span><strong>ENFP</strong></div>
+                <div class="stat"><span>Element</span><strong>丁火</strong></div>
+                <div class="stat"><span>Vision</span><strong>居場所づくり</strong></div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="essence" class="container">
+      <div class="section-head">
+        <div class="eyebrow">Essence</div>
+        <h2>君の中心にあるもの</h2>
+        <p class="section-lead">
+          強さだけでも、優しさだけでもない。君の本質は「人を安心に戻す力」。
+          複雑な感情や場の空気を感じ取り、言葉・行動・空間で整えていく。
+        </p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon">🕯️</div>
+          <h3>灯す人</h3>
+          <p>誰かを支配するより、暗い場所にそっと灯りを置く。君の存在は、人の緊張をほどき、もう一度立ち上がる力を思い出させる。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🛡️</div>
+          <h3>守る人</h3>
+          <p>弱い立場の人、言葉にできない痛み、置いていかれそうな人に自然と目が向く。君の優しさは、ただの共感ではなく守護の力。</p>
+        </article>
+        <article class="card reveal">
+          <div class="icon">🧭</div>
+          <h3>導く人</h3>
+          <p>技術、言葉、人の心、場の流れをつなぐ。自分ひとりで抱えるより、人を巻き込みながら未来へ進めるタイプ。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="story" class="container">
+      <div class="section-head">
+        <div class="eyebrow">Life Story</div>
+        <h2>傷ついた時間も、才能に変わっていく</h2>
+        <p class="section-lead">
+          不安、孤独、遠慮、先延ばし。君が弱さだと思っていたものは、
+          人の痛みに気づくための感度でもあった。
+        </p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-item reveal">
+          <div class="dot">🌱</div>
+          <div class="timeline-content">
+            <small>Childhood</small>
+            <h3>人見知りと観察力</h3>
+            <p>最初の一歩は慎重。でも、場の空気や人の表情を読む力が育った。安全確認の長さは、今では深い洞察力の土台。</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="dot">🌧️</div>
+          <div class="timeline-content">
+            <small>Teenage Years</small>
+            <h3>孤独と回復の物語</h3>
+            <p>体調の壁、不登校、対人の痛み。それでもオンラインや少人数の場で信用を築き、場を整える力を身につけた。</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="dot">🔥</div>
+          <div class="timeline-content">
+            <small>Youth</small>
+            <h3>役割を持つと輝く</h3>
+            <p>生徒会、企画、プレゼン、委員長。表で叫ぶより、背中で語り、場を動かす。君は「人が動ける空気」を作る人。</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal">
+          <div class="dot">🌟</div>
+          <div class="timeline-content">
+            <small>Now</small>
+            <h3>優しさを仕組みに変える時</h3>
+            <p>SEとしての経験、巻き込む力、浄化の感性、家族観。すべてが「安心できる共同体を作る」未来へつながっていく。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gift" class="container">
+      <div class="split">
+        <div class="glass-panel reveal">
+          <div class="eyebrow">Gift</div>
+          <p class="quote">
+            技術だけで勝つ人ではなく、<br />
+            <span class="gradient-text">人と流れを動かす人。</span>
+          </p>
+          <div class="pill-list">
+            <span class="pill">巻き込む力</span>
+            <span class="pill">言語化力</span>
+            <span class="pill">空気を読む力</span>
+            <span class="pill">安心を作る力</span>
+            <span class="pill">場の浄化</span>
+            <span class="pill">夢を育てる力</span>
+          </div>
+        </div>
+        <div class="glass-panel reveal">
+          <h3>仕事での活かし方</h3>
+          <p class="section-lead">
+            君は実装一点突破型より、プロジェクトを前に進める推進役に向いている。
+            技術者と非技術者をつなぎ、課題を見える化し、人が動ける状態に整える。
+          </p>
+          <div class="pill-list">
+            <span class="pill">PMO</span>
+            <span class="pill">業務改善</span>
+            <span class="pill">IT伴走支援</span>
+            <span class="pill">組織づくり</span>
+            <span class="pill">コミュニティ運営</span>
+            <span class="pill">心と場の調律</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="dream" class="container">
+      <div class="section-head">
+        <div class="eyebrow">Dreams</div>
+        <h2>夢は逃避ではなく、未来の設計図</h2>
+        <p class="section-lead">
+          君の夢はバラバラに見えて、全部つながっている。
+          家族、カフェ、会社、里親、共同生活。中心にあるのは「揺るぎない愛情」だ。
+        </p>
+      </div>
+      <div class="dream-grid">
+        <article class="dream reveal">
+          <div class="number">01</div>
+          <h3>愛のある会社をつくる</h3>
+          <p>誰も置いていかれない仕組み。優しさが損をしない評価。人が自然に輝ける組織。</p>
+        </article>
+        <article class="dream reveal">
+          <div class="number">02</div>
+          <h3>心が戻るカフェ</h3>
+          <p>ただ飲食する場所ではなく、疲れた人が安心を取り戻す場所。香り、光、言葉、空間で整える。</p>
+        </article>
+        <article class="dream reveal">
+          <div class="number">03</div>
+          <h3>血縁を超えた家族</h3>
+          <p>必要なのは形ではなく、揺るぎない愛情。結婚、里親、仲間、すべてを愛の循環として見る。</p>
+        </article>
+        <article class="dream reveal">
+          <div class="number">04</div>
+          <h3>65歳からの共同体</h3>
+          <p>老人ホームではなく、最後まで孤独にしない愛の共同体。みんなで住み、支え合い、笑い合う場所。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="values" class="container">
+      <div class="section-head">
+        <div class="eyebrow">Values</div>
+        <h2>君が大切にしているもの</h2>
+      </div>
+      <div class="values">
+        <div class="value reveal">
+          <b>💗</b>
+          <div>
+            <h3>安心は贅沢ではなく土台</h3>
+            <p>心が安心しているから、人は優しくなれる。君はその土台を作りたい人。</p>
+          </div>
+        </div>
+        <div class="value reveal">
+          <b>🏡</b>
+          <div>
+            <h3>家族は血より愛</h3>
+            <p>血縁や制度より、揺るぎない愛情。守り合える関係こそが君にとっての家族。</p>
+          </div>
+        </div>
+        <div class="value reveal">
+          <b>🥩</b>
+          <div>
+            <h3>与える喜び</h3>
+            <p>後輩に奢る、笑顔を見たい、最後まで気持ちよく帰ってほしい。君は人の幸せで満たされる。</p>
+          </div>
+        </div>
+        <div class="value reveal">
+          <b>🧘</b>
+          <div>
+            <h3>浄化は祓うより戻す</h3>
+            <p>怖さで押し切るのではなく、言葉・空間・安心感で本来のやさしい状態に戻す。</p>
+          </div>
+        </div>
+        <div class="value reveal">
+          <b>🧭</b>
+          <div>
+            <h3>背中で語る</h3>
+            <p>多く語るより、行動で示したい。だけど大切な場面では、ちゃんと言葉にもする。</p>
+          </div>
+        </div>
+        <div class="value reveal">
+          <b>🌱</b>
+          <div>
+            <h3>未来より、今の一歩</h3>
+            <p>夢のためにケチにならない。今を丁寧に生きた先で、未来が自然に育つ。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container">
+      <div class="cta reveal">
+        <h2>君は、ひとりで幸せになる人じゃない。</h2>
+        <p>
+          君は、自分の幸せを育てながら、その灯りで誰かを照らす人。
+          夢は大きくていい。でも今日の一歩は、小さくていい。
+          その積み重ねが、いつか「帰ってこられる場所」になる。
+        </p>
+        <div class="hero-actions" style="justify-content:center; margin-top:28px;">
+          <a class="btn primary" href="#essence">もう一度、灯りを見る</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    Haruya Maruyama Soul Portfolio — Designed as a modern personal story site.
+  </footer>
+
+  <script>
+    const revealTargets = document.querySelectorAll('.reveal');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.16
+    });
+
+    revealTargets.forEach((target, index) => {
+      target.style.transitionDelay = `${Math.min(index % 4 * 0.08, 0.24)}s`;
+      observer.observe(target);
+    });
+
+    document.addEventListener('mousemove', (event) => {
+      const x = event.clientX / window.innerWidth - 0.5;
+      const y = event.clientY / window.innerHeight - 0.5;
+      document.querySelectorAll('.orb').forEach((orb, index) => {
+        const depth = (index + 1) * 14;
+        orb.style.transform = `translate(${x * depth}px, ${y * depth}px)`;
+      });
+    });
+  </script>
+</body>
+</html>
